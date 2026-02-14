@@ -1,0 +1,108 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle, #001f3f, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.title {
+    color: white;
+    font-family: 'Pacifico', cursive;
+    margin-bottom: 50px;
+    text-shadow: 0 0 15px #0072ff;
+}
+
+/* --- ENVELOPE RECONSTRUÍDO --- */
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #004e92; /* Cor interna do fundo */
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Parte de baixo do envelope (O Bolso) */
+.envelope-base {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #0056cc;
+    z-index: 3;
+    /* Este recorte cria as abas laterais e inferior perfeitamente */
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Tampa do envelope */
+.envelope-lid {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 110px;
+    background: #0072ff;
+    z-index: 4;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.6s ease-in-out;
+}
+
+/* A Carta */
+.letter {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 280px;
+    height: 180px;
+    background: white;
+    z-index: 2;
+    transition: transform 0.8s ease;
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.letter-text h2 { color: #001f3f; font-size: 1.2rem; }
+.letter-text p { color: #ff0055; font-weight: bold; margin-top: 19px; }
+
+/* --- ANIMAÇÃO DE ABERTURA --- */
+.envelope-wrapper.open .envelope-lid {
+    transform: rotateX(180deg);
+    z-index: 1; /* Vai para trás ao abrir */
+}
+
+.envelope-wrapper.open .letter {
+    transform: translateY(-130px);
+    z-index: 5; /* Fica na frente de tudo */
+}
+
+/* Galeria */
+.gallery {
+    margin-top: 80px;
+    display: flex;
+    gap: 30px;
+    opacity: 0;
+    transition: 1s ease;
+}
+
+.gallery.show { opacity: 1; }
+
+.polaroid {
+    background: white;
+    padding: 10px 10px 30px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transform: rotate(-5deg);
+}
+
+.polaroid img { width: 150px; height: 180px; object-fit: cover; }
